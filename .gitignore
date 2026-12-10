@@ -1,0 +1,20 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Local env / secrets
+.env
+.env.*
+
+# Build output (dist/ai-prompt-master.md is committed on purpose)
+*.zip
