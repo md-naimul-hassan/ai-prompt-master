@@ -14,7 +14,7 @@
 macOS, Linux, and WSL:
 
 ```bash
-git clone https://github.com/OWNER/ai-prompt-master.git
+git clone https://github.com/md-naimul-hassan/ai-prompt-master.git
 cd ai-prompt-master
 ./scripts/install.sh --agent all            # every supported agent, user-wide
 ```
@@ -75,13 +75,13 @@ Some platforms can install straight from GitHub:
 
 ```bash
 # Gemini CLI
-gemini skills install https://github.com/OWNER/ai-prompt-master.git --path skills/ai-prompt-master
+gemini skills install https://github.com/md-naimul-hassan/ai-prompt-master.git --path skills/ai-prompt-master
 
 # OpenClaw (from a local clone)
 openclaw skills install ./skills/ai-prompt-master            # add --global for ~/.openclaw/skills
 
 # Cross-agent installer by Vercel Labs (third-party; detects installed agents)
-npx skills add OWNER/ai-prompt-master
+npx skills add md-naimul-hassan/ai-prompt-master
 ```
 
 Antigravity loads skills from plugins (`agy plugin install https://github.com/<owner>/<repo>`), so for a standalone skill, use the manual copy above. Hermes's `hermes skills install <url>` fetches one `SKILL.md` without the `references/` folder, so copy the whole folder into `~/.hermes/skills/` instead.

@@ -13,7 +13,7 @@ Thanks for helping make prompt engineering better across every agent.
 ## Development
 
 ```bash
-git clone https://github.com/OWNER/ai-prompt-master.git
+git clone https://github.com/md-naimul-hassan/ai-prompt-master.git
 cd ai-prompt-master
 ./scripts/install.sh --agent claude --link     # test your changes live in your agent
 python3 scripts/validate.py --bundle           # regenerate the bundle and run all checks

@@ -2,7 +2,7 @@
 
 **A universal prompt-engineering skill for AI agents.** It teaches Claude, Codex, Gemini, Cursor, Antigravity, OpenClaw, Hermes, and any other agent that supports [Agent Skills](https://agentskills.io) how to write, improve, review, and adapt prompts the way an expert prompt engineer would.
 
-[![Validate](https://github.com/OWNER/ai-prompt-master/actions/workflows/validate.yml/badge.svg)](https://github.com/OWNER/ai-prompt-master/actions/workflows/validate.yml)
+[![Validate](https://github.com/md-naimul-hassan/ai-prompt-master/actions/workflows/validate.yml/badge.svg)](https://github.com/md-naimul-hassan/ai-prompt-master/actions/workflows/validate.yml)
 [![Agent Skills spec](https://img.shields.io/badge/Agent%20Skills-spec%20compliant-blue)](https://agentskills.io/specification)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
@@ -61,7 +61,7 @@ See [docs/compatibility.md](docs/compatibility.md) for the full matrix and the s
 **Script (macOS, Linux, WSL):**
 
 ```bash
-git clone https://github.com/OWNER/ai-prompt-master.git
+git clone https://github.com/md-naimul-hassan/ai-prompt-master.git
 cd ai-prompt-master
 ./scripts/install.sh --agent all          # or: --agent claude --agent codex ...
 ```
@@ -76,8 +76,8 @@ cp -R skills/ai-prompt-master ~/.agents/skills/      # Codex, Gemini CLI, OpenCl
 **Native installers:**
 
 ```bash
-gemini skills install https://github.com/OWNER/ai-prompt-master.git --path skills/ai-prompt-master
-npx skills add OWNER/ai-prompt-master      # third-party cross-agent installer
+gemini skills install https://github.com/md-naimul-hassan/ai-prompt-master.git --path skills/ai-prompt-master
+npx skills add md-naimul-hassan/ai-prompt-master      # third-party cross-agent installer
 ```
 
 The full guide, covering project scope, Windows, symlinks, updates, and checking that it works, is in [docs/installation.md](docs/installation.md).
