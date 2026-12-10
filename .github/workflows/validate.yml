@@ -1,0 +1,27 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate skill, links, bundle, secrets
+        run: python3 scripts/validate.py
+      - name: Shellcheck installer
+        run: shellcheck scripts/install.sh
+      - name: Installer smoke test
+        run: |
+          HOME="$(mktemp -d)" ./scripts/install.sh --agent all
+          HOME_DIR="$(mktemp -d)"; HOME="$HOME_DIR" ./scripts/install.sh --agent claude --link
+          test -f "$HOME_DIR/.claude/skills/ai-prompt-master/SKILL.md"
