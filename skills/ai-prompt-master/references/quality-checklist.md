@@ -6,7 +6,8 @@ Run this before delivering any prompt. Every **Must** item has to pass. Fix the 
 
 ### Must
 
-- [ ] **Intent preserved:** the goal, audience, and hard constraints match what the user asked for. No silent scope changes.
+- [ ] **Prompt only:** you wrote a prompt for the task and didn't carry out the task yourself.
+- [ ] **Intent preserved:** the goal, audience, and hard constraints match what the user asked for. No silent scope changes, and no requirements the user didn't imply.
 - [ ] **Objective is unambiguous:** a capable stranger reading only the prompt would know what to produce and when it's done.
 - [ ] **Output is defined:** format, length or size, structure, and the failure or empty case.
 - [ ] **No contradictions:** no two instructions can collide without a stated priority.
@@ -18,12 +19,12 @@ Run this before delivering any prompt. Every **Must** item has to pass. Fix the 
 
 - [ ] **Context explains why** for any constraint that looks arbitrary.
 - [ ] **Instructions are mostly positive** (what to do), with prohibitions only where they're needed.
-- [ ] **Criteria are measurable:** "under 200 words" rather than "brief".
+- [ ] **No vague words:** "good", "nice", "some", and "detailed" are replaced by measurable criteria ("under 200 words", not "brief").
 - [ ] **Examples are diverse** and labeled as illustrative, if there are any.
 - [ ] **Edge cases are handled:** missing input, out of scope, or uncertainty ("say so" rather than guess).
 - [ ] **Agents have their controls:** autonomy, stop conditions, a verification step, and a final report.
 - [ ] **Lean:** no filler, no duplicated rules, no techniques that don't change the output.
-- [ ] **Reusable,** where relevant: variables are named `{{snake_case}}` and documented.
+- [ ] **Placeholders are clear:** `[PASTE X HERE]` for one-off fill-ins and `{{snake_case}}` for reusable templates, each listed in Assumptions.
 
 ## Quick self-test
 

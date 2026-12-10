@@ -1,72 +1,137 @@
 # Output Examples by Mode
 
-These show the expected response shape and depth for each mode. They illustrate the pattern; don't copy their content.
+These show the expected shape and depth of a response. They illustrate the pattern; don't copy their content.
 
 ---
 
-## Create
+## Create (plain-text idea)
 
-**User:** Write a prompt that gets an AI to generate unit tests for my Python functions.
+**User:** need a prompt so AI writes unit tests for my python functions
 
 **Response:**
 
 ````markdown
+**Refined Prompt**
 ```text
-You are writing pytest unit tests for the Python code in <code>.
+### Role
+You are a senior Python engineer who writes thorough, maintainable pytest suites.
 
-<code>
-{{python_source}}
-</code>
+### Task
+Write pytest unit tests for the Python code below.
 
-Goals:
-- Cover the normal behavior, boundary values, and error paths for every public function.
-- Each test checks one behavior, and its name says which: test_<function>_<scenario>.
-- Use pytest fixtures and parametrize instead of repeated setup.
-- Mock only external I/O (network, filesystem, time). Don't mock the code under test.
+### Requirements & Constraints
+- Cover the normal behavior, boundary values, and error paths of every public function.
+- One behavior per test. Name each test test_<function>_<scenario>.
+- Use pytest fixtures and @pytest.mark.parametrize instead of repeated setup.
+- Mock only external I/O (network, filesystem, time), never the code under test.
+- If a function's intended behavior is ambiguous, test the most likely behavior and mark the test with a `# ASSUMPTION:` comment.
 
-Before writing the tests, list each function's behaviors and edge cases in <test_plan>.
-Then output a single runnable test module in one ```python block.
-If the behavior of something is ambiguous from the code, write the test for the most likely behavior and mark it with a `# ASSUMPTION:` comment.
+### Input
+"""
+[PASTE YOUR PYTHON CODE HERE]
+"""
+
+### Output Format
+1. A test plan: a bullet list of the behaviors and edge cases for each function.
+2. One complete, runnable test module in a single ```python code block.
+
+### Quality Check
+Before answering, confirm that every public function has at least one edge-case test and one error-path test, and that the module runs with `pytest` and no extra setup.
 ```
 
-**Assumptions:** pytest as the framework; the functions are pure or lightly I/O-bound.
-**Variables:** `{{python_source}}`: the module or functions to test.
-**Why it works:**
-- The test plan step forces the model to enumerate edge cases before writing code.
+**Why this works**
+- The test plan makes the AI list the edge cases before it writes any code.
 - The mocking rule prevents tests that pass without testing anything.
-- The ASSUMPTION marker surfaces ambiguity instead of hiding it.
+- `# ASSUMPTION:` markers bring ambiguity to the surface instead of hiding it.
+
+**Assumptions made**
+- pytest, Python 3.10+; the functions are pure or only lightly I/O-bound.
+
+**Optional tweaks**
+- Short version: drop the test plan and the Quality Check, and keep the Requirements.
 ````
 
 ---
 
-## Improve
+## Create (mixed Bangla/English input)
+
+**User:** amar bakery shop er jonno facebook post likhar ekta prompt lagbe, weekly offer announce korbo, tone friendly hobe
+
+**Response:**
+
+````markdown
+**Refined Prompt**
+```text
+### Role
+You are a social media copywriter for small local food businesses.
+
+### Context
+[SHOP NAME] is a neighborhood bakery in [CITY]. Its followers are local families and office workers who buy fresh bread and cakes. Each week the shop announces a special offer on Facebook.
+
+### Task
+Write a Facebook post announcing this week's offer.
+
+### Input
+- Offer: [OFFER DETAILS, e.g. "20% off all chocolate cakes"]
+- Valid: [DATES]
+- How to order: [IN-STORE / PHONE NUMBER / DELIVERY APP]
+
+### Requirements & Constraints
+- Tone: warm, friendly, and conversational, like a neighbor talking.
+- Language: [ENGLISH / BANGLA / MIXED BANGLA-ENGLISH], whichever the shop's followers use.
+- 60–100 words. Lead with the offer in the first line.
+- 2–4 relevant emojis and up to 3 hashtags at the end.
+- Use only the details given in Input. Don't invent prices or dates.
+
+### Output Format
+Three post variants, labeled A, B, and C, each with a different opening hook.
+```
+
+**Why this works**
+- Offer details are placeholders, so the AI can't invent prices or dates.
+- Putting the offer in the first line matters, because most people only see the start of a post in their feed.
+- Three variants let you pick one or A/B test without rewriting the prompt.
+
+**Assumptions made**
+- The post language is a placeholder, since your followers may prefer Bangla or English.
+
+**Optional tweaks**
+- Add an image description, so the AI also suggests a photo to post with it.
+````
+
+*(Note: the explanations may follow the user's language. The prompt stays in English unless the user asks otherwise.)*
+
+---
+
+## Improve (input is already a prompt)
 
 **User:** Improve this: "You are a helpful assistant. Summarize this article and make it really good and not too long. Don't use complicated words."
 
 **Response:**
 
 ````markdown
+**Refined Prompt**
 ```text
-Summarize the article in <article> for a general reader who has 30 seconds.
+Summarize the article below for a general reader who has 30 seconds.
 
-- Open with a sentence on the article's main claim or finding.
-- Follow with 3 bullets on the most important supporting points, keeping any key numbers.
-- Use plain, everyday words. If a technical term is unavoidable, define it in a few words.
-- Total length: under 100 words.
-- Don't add opinions or facts that aren't in the article.
+### Requirements
+- First sentence: the article's main claim or finding.
+- Then 3 bullets on the most important supporting points, keeping any key numbers.
+- Use plain, everyday words. If a technical term is unavoidable, explain it in a few words.
+- Under 100 words in total.
+- Use only what's in the article. Don't add opinions or outside facts.
 
-<article>
-{{article_text}}
-</article>
+### Article
+"""
+[PASTE ARTICLE HERE]
+"""
 ```
 
-**What changed (most impact first):**
-1. "Really good" became criteria: the main claim first, the key points, the numbers kept.
-2. "Not too long" became a measurable limit (under 100 words).
-3. "Don't use complicated words" became a positive instruction, with a fallback for technical terms.
-4. Added an audience, which drives every other choice.
-5. Delimited the article, and added a no-fabrication rule.
-6. Dropped "helpful assistant"; it didn't change the output.
+**Why this works**
+- "Really good" became checkable criteria: the main claim first, the key points, the numbers kept.
+- "Not too long" became a measurable limit of under 100 words.
+- "Don't use complicated words" is now a positive instruction, with a fallback for technical terms.
+- The article is delimited, and "helpful assistant" is gone because it didn't change the output.
 ````
 
 ---
@@ -79,64 +144,38 @@ Summarize the article in <article> for a general reader who has 30 seconds.
 
 ````markdown
 **High**
-1. Lines 12 and 41 conflict: "always offer a refund" vs. "never offer refunds without manager approval". State which wins (probably the second one) and when.
-2. There's no instruction for questions the knowledge base doesn't cover, so the bot will guess at policy. Add: "If <docs> doesn't answer it, say so and offer to escalate."
+1. Lines 12 and 41 conflict: "always offer a refund" vs. "never offer refunds without manager approval". State which one wins and when.
+2. There's no instruction for questions the docs don't cover, so the bot will guess at policy. Add: "If the docs don't answer it, say so and offer to escalate."
 
 **Medium**
-3. Seven lines in capitals ("NEVER", "MUST") will make the bot rigid and over-apologetic. Keep emphasis for the one legal-compliance rule.
-4. There's no output-length default, so chat replies will run long on mobile. Add "2–4 sentences unless the user asks for detail."
+3. Seven ALL-CAPS rules will make the bot rigid. Keep emphasis only for the one legal-compliance rule.
+4. There's no default length. Add "2–4 sentences unless the user asks for detail."
 
 **Low**
-5. The persona paragraph (lines 1–9) is 150 words of brand adjectives. Cut it to one sentence of tone plus one example reply.
+5. The persona paragraph is 150 words of brand adjectives. Cut it to one sentence of tone plus one example reply.
 
-Want me to apply these and return the revised prompt?
-````
-
----
-
-## Convert
-
-**User:** i need something that watches our github issues and tells the team about important ones
-
-**Response:**
-
-````markdown
-```text
-Goal: every weekday at 09:00, triage GitHub issues opened or updated in the last 24 hours in {{repo}}, and post a digest of the important ones to {{channel}}.
-
-An issue is important if any of these holds:
-- It's labeled `bug` and mentions data loss, a security problem, an outage, or a crash.
-- It has 5 or more 👍 reactions or comments from 3 or more distinct users.
-- It's from a customer on the {{vip_list}}.
-
-For each important issue, write one line: [#number](link): an 8–15 word summary, then why it's important (the rule it matched).
-If nothing is important, post "No important issues today" and the count of issues reviewed.
-
-Read-only: don't label, comment on, close, or assign issues.
-If the GitHub API fails, post a single error notice to {{channel}} and stop.
-```
-
-**Assumptions:** a daily digest rather than real-time alerts; importance rules are inferred from typical team needs, so adjust them to yours; the agent only reads issues.
-**Variables:** `{{repo}}`, `{{channel}}`, `{{vip_list}}`
-**Optional:** Tell me which agent will run this (e.g. OpenClaw, Hermes, or a GitHub Action calling an LLM) and I'll adapt the tool and scheduling instructions.
+Want me to apply these fixes and return the refined prompt?
 ````
 
 ---
 
 ## Adapt
 
-**User:** Adapt my GPT-4o extraction prompt (which says "Let's think step by step" and lists 10 reasoning steps) to a reasoning model.
+**User:** Adapt my GPT-4o extraction prompt (which says "Let's think step by step" and lists 10 reasoning steps) for a reasoning model.
 
 **Response:**
 
 ````markdown
+**Refined Prompt**
 ```text
-<revised prompt with the step list replaced by the goal, the success criteria, and a JSON schema>
+<the revised prompt: the step list is replaced by the goal, success criteria, and a JSON schema>
 ```
 
-**Changes for a reasoning model:**
-1. Removed "think step by step" and the 10-step procedure. The model reasons internally, and scripted steps tend to hurt quality.
-2. Replaced them with success criteria: every field filled or `null`, dates in ISO-8601, amounts as numbers.
-3. Moved the format into a JSON schema for structured-output mode.
-4. Cut the examples from 4 to 1 (try zero-shot first; add back if accuracy drops).
+**Why this works**
+- I removed "think step by step" and the 10-step script. Reasoning models think internally, and scripted steps often make them worse.
+- Success criteria replace the steps: every field is filled or `null`, dates are in ISO-8601, and amounts are numbers.
+- The format is now a JSON schema, for use with structured-output mode.
+
+**Optional tweaks**
+- Add back one example if accuracy drops; start zero-shot.
 ````

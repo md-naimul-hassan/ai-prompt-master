@@ -3,7 +3,6 @@
 Thumbs.db
 
 # Editors
-.vscode/
 .idea/
 *.swp
 
@@ -13,8 +12,8 @@ __pycache__/
 .venv/
 
 # Local env / secrets
-.env
-.env.*
 
 # Build output (dist/ai-prompt-master.md is committed on purpose)
 *.zip
+config.bat
+node_modules

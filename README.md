@@ -18,6 +18,7 @@ Agent: (uses ai-prompt-master) → a structured prompt with audience, scope, fac
 
 Most "prompt templates" are a fill-in-the-blanks form. This skill is a **methodology** an agent follows:
 
+- **It writes the prompt, not the answer.** Describe a task in rough, informal words (mixed Bangla/English is fine) and you get a production-ready prompt for it. The skill never carries out the task itself.
 - **It understands intent first.** It works out the goal, the audience, the target model, and what "done" means.
 - **It asks only when blocked.** Missing details are sorted into *blocking* (ask, at most 3 questions, each with a default) and *defaultable* (assume, then list the assumption). Clear requests get a prompt right away.
 - **It picks techniques deliberately.** Few-shot, reasoning scaffolds, grounding, prompt chaining, structured outputs, and agent controls are used only when they change the result.
@@ -30,12 +31,14 @@ Most "prompt templates" are a fill-in-the-blanks form. This skill is a **methodo
 | | |
 |---|---|
 | **6 modes** | Create · Improve · Review · Convert (vague idea → spec) · Adapt (port between models) · Design (system prompts and templates) |
-| **9-step workflow** | Objective → target → context → gaps → strategy → structure → output contract → draft → validate |
+| **4-step process** | Understand → clarify only if needed (at most 3 questions) → write (strategy, structure, output format, validate) → explain briefly |
+| **9-section prompt structure** | Role · Context · Task · Requirements & Constraints · Input · Steps · Output Format · Examples · Quality Check, using only the sections that are relevant |
+| **Length modifiers** | Say "short" for a compact prompt or "advanced" for a detailed one with examples |
 | **15 techniques** | Each with when to use it, a pattern, and pitfalls ([techniques.md](skills/ai-prompt-master/references/techniques.md)) |
 | **12 task patterns** | Coding, debugging, code review, refactoring, research, analysis, extraction, summarization, writing, automation, system prompts, image generation ([task-patterns.md](skills/ai-prompt-master/references/task-patterns.md)) |
 | **Model and agent adapters** | Claude, OpenAI, Gemini, open-weight models, 6 coding agents, autonomous agents ([model-adapters.md](skills/ai-prompt-master/references/model-adapters.md)) |
 | **Quality gate** | A Must/Should rubric, a self-test, a conflict scan, and 15 anti-patterns with fixes ([quality-checklist.md](skills/ai-prompt-master/references/quality-checklist.md)) |
-| **Lightweight** | `SKILL.md` is about 130 lines; the references load only when needed (progressive disclosure). No scripts, no tools, no network. |
+| **Lightweight** | `SKILL.md` is about 170 lines; the references load only when needed (progressive disclosure). No scripts, no tools, no network. |
 
 ## Supported platforms
 
@@ -93,17 +96,20 @@ What's wrong with this prompt? <paste>
 Turn these meeting notes into a task brief for Claude Code.
 Adapt this GPT-4o prompt for a reasoning model.
 Make a reusable prompt template for summarizing sales calls, with variables.
+amar bakery shop er facebook post er jonno ekta prompt lagbe, short
+
 ```
 
 A typical response:
 
 ````markdown
+**Refined Prompt**
 ```text
-<the optimized prompt, ready to copy>
+<the complete prompt in a single code block, ready to copy>
 ```
-**Assumptions:** defaults it chose instead of asking
-**Variables:** {{placeholders}} and what goes in them
-**Why it works:** the 2–5 key decisions (for Improve mode, the ranked changes)
+**Why this works**: 2–4 bullets on the key improvements
+**Assumptions made**: only if any were made, including the placeholders you need to fill in
+**Optional tweaks**: 1–3 variations (shorter, stricter format), only if useful
 ````
 
 ## Before and after

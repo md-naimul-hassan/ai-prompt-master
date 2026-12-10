@@ -4,7 +4,7 @@
 
 1. **One source of truth.** All the methodology lives in `skills/ai-prompt-master/`. Every platform consumes it either as-is or through a generated bundle.
 2. **Portable by default.** The core uses only the [Agent Skills](https://agentskills.io/specification) features that every platform supports.
-3. **Cheap to carry.** An agent always sees just the skill's name and description. It reads `SKILL.md` (about 130 lines) only when the skill triggers, and reads a reference file only when the task needs it.
+3. **Cheap to carry.** An agent always sees just the skill's name and description. It reads `SKILL.md` (about 170 lines) only when the skill triggers, and reads a reference file only when the task needs it.
 
 ## Layers
 

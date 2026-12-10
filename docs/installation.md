@@ -102,7 +102,7 @@ Details for each surface are in [adapters/](../adapters/README.md).
 
    > Improve this prompt: "write a blog post about kubernetes, make it good"
 
-   You should get a fenced, structured prompt, followed by **Assumptions** and **Why it works** sections. You can also call it by name, e.g. `/ai-prompt-master` in Claude Code or `$ai-prompt-master` in Codex.
+   You should get a fenced, structured prompt, under **Refined Prompt**, followed by **Why this works** and **Assumptions made**. You can also call it by name, e.g. `/ai-prompt-master` in Claude Code or `$ai-prompt-master` in Codex.
 
 ## Update and uninstall
 
